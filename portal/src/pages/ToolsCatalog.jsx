@@ -12,7 +12,7 @@ export default function ToolsCatalog() {
       <div className="tools-header" style={{ marginBottom: '3rem' }}>
         <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Engineering Tools</h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '800px' }}>
-          Interactive calculators and simulation models designed to assist hardware engineers in analyzing non-linearities, noise, and signal degradation.
+          Both tools use a quasi-static C(V) model. It cannot reproduce the change in distortion over time that we measured in X7R capacitors (<Link to="/application-notes/an-002" analyticsContext="tool_related_publication" style={{ color: 'var(--accent-color)' }}>AN-002</Link>).
         </p>
       </div>
 
@@ -26,7 +26,7 @@ export default function ToolsCatalog() {
           
           <h2 className="tool-title">ADC Input Stage Simulator</h2>
           <p className="tool-desc">
-            An interactive simulator and design space explorer for analog-to-digital converter frontends. Simulates the physical impact of non-linear capacitor DC bias (MLCC Class II) and sampling switch settling dynamics on dynamic performance metrics (THD, SNR, SINAD, ENOB).
+            Explore how MLCC nonlinearity and incomplete settling affect THD, SNR, SINAD and ENOB at the ADC input. The capacitor model omits hysteresis and the effects of prior excitation. Verify predicted ENOB loss on hardware.
           </p>
 
           <div className="tool-features-list">
@@ -36,7 +36,7 @@ export default function ToolsCatalog() {
             </div>
             <div className="tool-feature-item">
               <span className="bullet-indicator"></span>
-              <strong>Unified Component Library:</strong> Dynamically loads real capacitor parameters to model voltage-dependent capacitance drops.
+              <strong>Unified Component Library:</strong> Uses fitted C(V) curves to estimate capacitance under DC bias.
             </div>
             <div className="tool-feature-item">
               <span className="bullet-indicator"></span>
@@ -99,7 +99,7 @@ export default function ToolsCatalog() {
           
           <h2 className="tool-title">Passive Filter Distortion Analyzer</h2>
           <p className="tool-desc">
-            Analyze passive filters with real capacitors: ideal response, ESR/ESL/leakage, and nonlinear MLCC distortion.
+            Compare RC and RLC filters. Verify predicted THD with your capacitor at the intended signal level and bias.
           </p>
 
           <div className="tool-features-list">
@@ -113,7 +113,7 @@ export default function ToolsCatalog() {
             </div>
             <div className="tool-feature-item">
               <span className="bullet-indicator"></span>
-              <strong>Charge-conserving models:</strong> Harmonic distortion and THD estimates for MLCC Class II.
+              <strong>Charge-based analysis:</strong> Estimates harmonics and THD from the selected C(V) curve.
             </div>
           </div>
 
